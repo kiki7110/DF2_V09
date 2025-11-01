@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="FrondScope.Positioner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FrondScope"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" Height="200" Width="1910" Loaded="UserControl_Loaded" MouseLeftButtonDown="UserControl_MouseLeftButtonDown" MouseLeftButtonUp="UserControl_MouseLeftButtonUp" MouseDown="UserControl_MouseDown">
+  <Grid>
+    <Canvas x:Name="canvas"  Margin="0, 0, 0, 0" Background="#ff1020a0">
+      <Polygon x:Name="arrow" Points="{Binding PolyPoints}" Fill="Green"/>
+      <Line x:Name="refPos" X1="1910" X2="1910" Y1="0" Y2="200" StrokeThickness="4" Stroke="Red"></Line>
+    </Canvas>
+  </Grid>
+</UserControl>

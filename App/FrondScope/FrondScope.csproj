@@ -1,0 +1,160 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UICulture>en-US</UICulture>
+    <Localizable>False</Localizable>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <AssemblyName>FrondScope</AssemblyName>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <SupportedOSPlatformVersion>10.0.18362.0</SupportedOSPlatformVersion>
+    <BaseOutputPath>$(SolutionDir)bin</BaseOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugType>full</DebugType>
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>full</DebugType>
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="FrondAlgorithm\**" />
+    <Compile Remove="FrondMed\**" />
+    <Compile Remove="InteractiveDataDisplay.WPF\**" />
+    <EmbeddedResource Remove="FrondAlgorithm\**" />
+    <EmbeddedResource Remove="FrondMed\**" />
+    <EmbeddedResource Remove="InteractiveDataDisplay.WPF\**" />
+    <None Remove="FrondAlgorithm\**" />
+    <None Remove="FrondMed\**" />
+    <None Remove="InteractiveDataDisplay.WPF\**" />
+    <Page Remove="FrondAlgorithm\**" />
+    <Page Remove="FrondMed\**" />
+    <Page Remove="InteractiveDataDisplay.WPF\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Models\SimpleExportData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="cable.jpg" />
+    <None Remove="down.png" />
+    <None Remove="frond.png" />
+    <None Remove="guidewire.png" />
+    <None Remove="gw.png" />
+    <None Remove="Images\frond.png" />
+    <None Remove="InteractiveDataDisplay.WPF.deps.json" />
+    <None Remove="InteractiveDataDisplay.WPF.dll" />
+    <None Remove="InteractiveDataDisplay.WPF.pdb" />
+    <None Remove="lens.jpg" />
+    <None Remove="markers.png" />
+    <None Remove="TextboxBehavior.deps.json" />
+    <None Remove="TextboxBehavior.dll" />
+    <None Remove="TextboxBehavior.pdb" />
+    <None Remove="up.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="cable.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="down.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="gw.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\frond.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="lens.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="up.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="guidewire.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="System.Reactive" Version="6.1.0" />
+    <PackageReference Include="ZipStorer" Version="4.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TextboxBehavior">
+      <HintPath>TextboxBehavior.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="frond.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FrondAlgorithm\FrondAlgorithm.vcxproj" />
+    <ProjectReference Include="..\InteractiveDataDisplay.WPF\InteractiveDataDisplay.WPF.csproj" />
+    <ProjectReference Include="..\KnobUC\KnobUC.csproj" />
+  </ItemGroup>
+
+  <Target Name="Date" BeforeTargets="BeforeBuild">
+      <WriteLinesToFile File="$(IntermediateOutputPath)gen.cs" Lines="static partial class Builtin { public static long CompileTime = $([System.DateTime]::UtcNow.Ticks) %3B }" Overwrite="true" />
+      <ItemGroup>
+          <Compile Include="$(IntermediateOutputPath)gen.cs" />
+      </ItemGroup>
+  </Target>
+</Project>

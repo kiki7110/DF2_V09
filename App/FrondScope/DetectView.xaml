@@ -1,0 +1,207 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:d3="clr-namespace:InteractiveDataDisplay.WPF;assembly=InteractiveDataDisplay.WPF"
+             xmlns:local="clr-namespace:FrondScope"
+             xmlns:View="clr-namespace:KnobUC.View;assembly=KnobUC" x:Class="FrondScope.DetectView"
+             mc:Ignorable="d" Height="860" Width="1870" Loaded="UserControl_Loaded" 
+             >
+  <UserControl.Resources>
+    <local:VisibilityToCheckedConverter x:Key="VisibilityToCheckedConverter"/>
+    <Style x:Key="ToggleButtonStyle"
+           TargetType="{x:Type ToggleButton}">
+      <Setter Property="FontSize"
+                Value="20" />
+      <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+      <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+      <Setter Property="Margin"
+                Value="10,0" />
+      <Setter Property="Foreground"
+                Value="#FF10F010" />
+      <Setter Property="Background"
+                Value="#FF61698E" />
+      <Setter Property="Focusable"
+                Value="False" />
+      <Setter Property="Height"
+                Value="35" />
+      <Setter Property="Width"
+                Value="140" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <Border 
+                            x:Name="Border"  
+                            CornerRadius="2" 
+                            BorderThickness="4"
+                            Background="#2e4c82"
+                            BorderBrush="#404040">
+              <ContentPresenter 
+                                Margin="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="true">
+                <Setter TargetName="Border" Property="BorderBrush" Value="#202020" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+              </Trigger>
+              <Trigger Property="IsChecked" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter Property="Foreground" Value="Red"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#606060" />
+                <Setter Property="Foreground" Value="Red"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="false">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#AAAAAA" />
+                <Setter Property="Foreground" Value="#FF808080"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MyButtonStyle"
+           TargetType="{x:Type Button}">
+      <Setter Property="FontSize"
+                Value="20" />
+      <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+      <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+      <Setter Property="Foreground"
+                Value="#FF10F010" />
+      <Setter Property="Background"
+                Value="#FF61698E" />
+      <Setter Property="Focusable"
+                Value="False" />
+      <Setter Property="Height"
+                Value="30" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border 
+                            x:Name="Border"  
+                            CornerRadius="2" 
+                            BorderThickness="1"
+                            Background="#2e4c82"
+                            BorderBrush="#404040">
+              <ContentPresenter 
+                                Margin="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="true">
+                <Setter TargetName="Border" Property="BorderBrush" Value="#202020" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#606060" />
+                <Setter Property="Foreground" Value="Red"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="false">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#AAAAAA" />
+                <Setter Property="Opacity" Value=".5"/>
+                <Setter Property="Foreground" Value="#FF10F010"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="TestLabelStyle"  TargetType="{x:Type Label}">
+      <Setter Property="FontSize"  Value="100" />
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Margin"  Value="2,0" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="#FF10F010" />
+      <Setter Property="Height" Value="66" />
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter Property="Foreground" Value="#FF10F010" />
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="True">
+          <Setter Property="Foreground" Value="#FF10F010" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+  </UserControl.Resources>
+  <Grid Width="1870">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="421*"/>
+      <ColumnDefinition Width="107*"/>
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="105*"/>
+      <RowDefinition Height="72*"/>
+      <RowDefinition Height="38*"/>
+    </Grid.RowDefinitions>
+
+    <Canvas x:Name="canvus" Margin="10,10,0,15"  Grid.Row="0" Grid.RowSpan="3" Loaded="canvus_Loaded" Background="#ff1020a0" MouseDown="canvus_MouseDown" HorizontalAlignment="Left" Width="1850" MouseWheel="canvus_MouseWheel">
+      <Label x:Name="txtPos" Canvas.Left="599" Canvas.Top="162" HorizontalAlignment="Left" VerticalAlignment="Center" Width="326" Style="{DynamicResource TestLabelStyle}"
+           Content="______" Height="164" HorizontalContentAlignment="Right" />
+      <Label Canvas.Left="964" Canvas.Top="162" HorizontalAlignment="Center" VerticalAlignment="Top" Width="271" Style="{DynamicResource TestLabelStyle}"
+           Content="mm" Height="160"  />
+      <Label x:Name="txtDist" Canvas.Left="670" Canvas.Top="322" HorizontalAlignment="Left" VerticalAlignment="Top" Width="576" Style="{DynamicResource TestLabelStyle}"
+           Content=""  />
+      <Label x:Name="lblHelp"  Content="" Canvas.Left="743" Canvas.Top="540" Height="40" Width="579" FontSize="18" Foreground="#FF10F010" />
+      <!--Line x:Name="zero"   Grid.Row="1" X1="0" X2="0" Y1="-10" Y2="65" Stroke="Red" StrokeThickness="6" HorizontalAlignment="Center" Canvas.Top="682" VerticalAlignment="Top" Height="148" OpacityMask="Black"/-->
+      <ToggleButton x:Name="btnZoom" Width="85" Height="85" Content="Magnifier" RenderTransformOrigin="1.1,2.5" Canvas.Top="155" Foreground="#FF8D908D" FontSize="16" FontWeight="Bold" Checked="btnZoom_Checked" Unchecked="btnZoom_Unchecked" HorizontalAlignment="Left" VerticalAlignment="Center" Canvas.Left="20">
+        <ToggleButton.Template>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <Grid>
+              <Ellipse x:Name="Border" Fill="#00000000" StrokeThickness="4" Stroke="#FF10A010"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </ControlTemplate>
+        </ToggleButton.Template>
+      </ToggleButton>
+      <Button x:Name="btnOffset" Width="85" Height="85" Content="Offset" RenderTransformOrigin="1.1,2.5" Canvas.Top="275" Foreground="#FF8D908D" FontSize="16" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Canvas.Left="20" Click="btnOffset_Click">
+        <Button.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Grid>
+              <Ellipse x:Name="Border" Fill="#00000000" StrokeThickness="4" Stroke="#FF10A010"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+      <ToggleButton x:Name="btnRange" Width="85" Height="85" Content="X Zoom" RenderTransformOrigin="1.1,2.5" Canvas.Top="395" Foreground="#FF8D908D" FontSize="16" FontWeight="Bold"  HorizontalAlignment="Left" VerticalAlignment="Center" Canvas.Left="20"
+                    Checked="btnRange_checked" Unchecked="btnRange_unchecked">
+        <ToggleButton.Template>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <Grid>
+              <Ellipse x:Name="Border" Fill="#00000000" StrokeThickness="4" Stroke="#FF10A010"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </ControlTemplate>
+        </ToggleButton.Template>
+      </ToggleButton>
+
+      <local:Positioner x:Name="ruler" Margin="0,640,0,0" HorizontalAlignment="Stretch" Width="1850" Height="200"/>
+
+    </Canvas>
+
+    <local:Magnifier x:Name="lens" Stroke="blue" Radius="150" ZoomFactor="1.5" ContentPanel="{Binding ElementName=canvus}" Grid.ColumnSpan="2" Grid.RowSpan="2" HorizontalAlignment="Left"/>
+    <Label Content="{Binding BuildVersion}" HorizontalAlignment="Right" Margin="0,55,20,0" Grid.Column="3" VerticalAlignment="Top" Width="200" Foreground="Gray" Background="Black"/>
+
+  </Grid>
+</UserControl>

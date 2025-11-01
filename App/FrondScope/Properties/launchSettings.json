@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "FrondScope": {
+      "commandName": "Project",
+      "nativeDebugging": true,
+      "hotReloadEnabled": false
+    }
+  }
+}

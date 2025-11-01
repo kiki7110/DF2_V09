@@ -1,0 +1,224 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:TextboxBehavior="clr-namespace:TextboxBehavior;assembly=TextboxBehavior"
+        xmlns:d3="clr-namespace:InteractiveDataDisplay.WPF;assembly=InteractiveDataDisplay.WPF"
+        xmlns:local="clr-namespace:FrondScope"
+        xmlns:System="clr-namespace:System;assembly=System.Runtime" x:Class="FrondScope.MainWindow"
+        mc:Ignorable="d"
+        ResizeMode="CanMinimize" WindowState="Maximized"
+        Title="" WindowStartupLocation="CenterScreen" SizeToContent="WidthAndHeight" Loaded="WindowLoaded" Closing="Window_Closing" >
+  <Window.Resources>
+    <local:VisibilityToCheckedConverter x:Key="VisibilityToCheckedConverter"/>
+    <Style x:Key="ToggleButtonStyle"
+           TargetType="{x:Type ToggleButton}">
+      <Setter Property="FontSize"
+                Value="20" />
+      <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+      <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+      <Setter Property="Margin"
+                Value="10,0" />
+      <Setter Property="Foreground"
+                Value="LightGray" />
+      <Setter Property="Background"
+                Value="#FF61698E" />
+      <Setter Property="Focusable"
+                Value="False" />
+      <Setter Property="Height"
+                Value="35" />
+      <Setter Property="Width"
+                Value="140" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ToggleButton}">
+            <Border 
+                            x:Name="Border"  
+                            CornerRadius="2" 
+                            BorderThickness="4"
+                            Background="#2e4c82"
+                            BorderBrush="#404040">
+              <ContentPresenter 
+                                Margin="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="true">
+                <Setter TargetName="Border" Property="BorderBrush" Value="#202020" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+              </Trigger>
+              <Trigger Property="IsChecked" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter Property="Foreground" Value="#FF10F010"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#606060" />
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="false">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#AAAAAA" />
+                <Setter Property="Foreground" Value="#FF808080"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MyButtonStyle"
+           TargetType="{x:Type Button}">
+      <Setter Property="FontSize"
+                Value="20" />
+      <Setter Property="HorizontalContentAlignment"
+                Value="Center" />
+      <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+      <Setter Property="Foreground"
+                Value="#FF10F010" />
+      <Setter Property="Background"
+                Value="#FF61698E" />
+      <Setter Property="Focusable"
+                Value="False" />
+      <Setter Property="Height"
+                Value="30" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border 
+                            x:Name="Border"  
+                            CornerRadius="2" 
+                            BorderThickness="1"
+                            Background="#2e4c82"
+                            BorderBrush="#404040">
+              <ContentPresenter 
+                                Margin="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="true">
+                <Setter TargetName="Border" Property="BorderBrush" Value="#202020" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="true">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#606060" />
+                <Setter Property="Foreground" Value="Red"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="false">
+                <Setter TargetName="Border" Property="Background" Value="#2e4c82" />
+                <Setter TargetName="Border" Property="BorderBrush" Value="#AAAAAA" />
+                <Setter Property="Opacity" Value=".5"/>
+                <Setter Property="Foreground" Value="#FF10F010"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <!--ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"-->
+  <!--/DockPanel-->
+  <!--/ScrollViewer-->
+  <!--DockPanel Margin="0,0,0,0"-->
+  <Grid x:Name="LayoutRoot" Margin="10,10,10,10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <UserControl x:Name="DisplayedUserControl" Grid.Row="1" Grid.Column="0" Margin="20,20,20,10"/>
+    <Image HorizontalAlignment="Center" VerticalAlignment="Center" Source="/frond.png" Width="372" Height="54" />
+    <Label Content="Connection" HorizontalAlignment="Left" Margin="1348,0,0,0" VerticalAlignment="Center"/>
+    <local:Led x:Name="led" HorizontalAlignment="Left" Margin="1428,0,0,0" VerticalAlignment="Center" Height="40" Width="40"/>
+    <Button x:Name="btnSim" Grid.Row="2" IsEnabled="True"  Grid.Column="0" Content="Inject" Style="{DynamicResource MyButtonStyle}" VerticalAlignment="Center"  HorizontalAlignment="Left" Width="75" Height="50" Click="btnSim_Click" Margin="190,0,0,0"/>
+    <Button x:Name="btnStart" Grid.Row="2" IsEnabled="True"  Grid.Column="0" Content="Start" Style="{DynamicResource MyButtonStyle}" VerticalAlignment="Center"  HorizontalAlignment="Left" Width="75" Height="50" Click="btnStart_Click" Margin="100,0,0,0"/>
+    <Button x:Name="btnParam" Grid.Row="2" IsEnabled="True"  Grid.Column="0" Content="Param" Style="{DynamicResource MyButtonStyle}" VerticalAlignment="Center"  HorizontalAlignment="Left" Width="75" Height="50" Click="btnParam_Click" Margin="10,0,0,0"/>
+    <ToggleButton x:Name="btnScript" Grid.Row="2" IsEnabled="True"  Grid.Column="0" Content="Script" Style="{DynamicResource ToggleButtonStyle}" VerticalAlignment="Top"  HorizontalAlignment="Left" Width="80" Height="50" Margin="780,1,0,0" Click="btnScript_Click"/>
+    <ToggleButton x:Name="btnCal" Grid.Row="2" IsEnabled="True"  Grid.Column="0" Content="Calib" Style="{DynamicResource ToggleButtonStyle}" VerticalAlignment="Top"  HorizontalAlignment="Left" Width="80" Height="50" Margin="880,1,0,0" Click="btnCal_Click"/>
+    <TextBox x:Name ="tbT0_l" Grid.Row="2" Text="0"     TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="65535" HorizontalAlignment="Left" Margin="1439,9,0,11" TextWrapping="Wrap" Width="42" LostFocus="tbT0_l_LostFocus" KeyUp="tbT0_l_KeyUp" />
+    <Label Content="T0.L" Grid.Row="2" HorizontalAlignment="Left"  Margin="1397,9,0,11"   Width="34" />
+    <TextBox x:Name ="tbT0_h" Grid.Row="2" Text="65535" TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="65535" HorizontalAlignment="Left" Margin="1500,9,0,11" TextWrapping="Wrap" Width="42" LostFocus="tbT0_h_LostFocus" KeyUp="tbT0_h_KeyUp" />
+    <Label Content="T0.H" Grid.Row="2"  HorizontalAlignment="Left" Margin="1548,9,0,11" Width="34" />
+    <TextBox x:Name ="tbT1_l" Grid.Row="2" Text="0"     TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="65535" HorizontalAlignment="Left" Margin="1636,9,0,11" TextWrapping="Wrap" Width="42" LostFocus="tbT1_l_LostFocus" KeyUp="tbT1_l_KeyUp"/>
+    <Label Content="T1.L" Grid.Row="2"  HorizontalAlignment="Left" Margin="1598,9,0,11" Width="34"/>
+    <TextBox x:Name ="tbT1_h" Grid.Row="2" Text="65535" TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="65535" HorizontalAlignment="Left" Margin="1703,9,0,11" TextWrapping="Wrap" Width="42" LostFocus="tbT1_h_LostFocus" KeyUp="tbT1_h_KeyUp"/>
+    <Label Content="T1.H" Grid.Row="2"  HorizontalAlignment="Left" Margin="1748,9,0,11" Width="34"/>
+    <TextBox x:Name ="tbSpacing" Grid.Row="2" Text="5.0" TextboxBehavior:TextBoxMaskBehavior.Mask="Decimal" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="100" HorizontalAlignment="Left" Margin="1322,12,0,19" TextWrapping="Wrap" Width="48" LostFocus="tbSpacing_LostFocus" KeyUp="tbSpacing_KeyUp" RenderTransformOrigin="0.827,0.571" />
+    <Label Content="Spacing" HorizontalAlignment="Left" Margin="1265,8,0,11" Grid.Row="2" Width="52"/>
+    <Label x:Name="lblPath" HorizontalAlignment="Left" Margin="18,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.658,1.311" Width="720"/>
+    <TextBox x:Name="tbFile" HorizontalAlignment="Left" Height="39" Margin="293,0,0,0" Grid.Row="2" TextWrapping="Wrap" Text="Default" VerticalAlignment="Center" Width="170"/>
+    <TextBox x:Name="tbFreq" HorizontalAlignment="Left" Margin="672,0,0,0" Grid.Row="2" TextWrapping="Wrap" Text="10" VerticalAlignment="Center" Width="48" Height="39" 
+             TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="10" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="50" LostFocus="tbFreq_LostFocus" KeyUp="tbFreq_KeyUp"
+              />
+    <TextBox x:Name="tbLock" HorizontalAlignment="Left" Margin="540,0,0,0" Grid.Row="2" TextWrapping="Wrap" Text="1" VerticalAlignment="Center" Width="35" Height="39" 
+             TextboxBehavior:TextBoxMaskBehavior.Mask="Integer" TextboxBehavior:TextBoxMaskBehavior.MinimumValue="0" TextboxBehavior:TextBoxMaskBehavior.MaximumValue="10" LostFocus="tbLock_LostFocus" KeyUp="tbLock_KeyUp"
+              />
+
+    <Label Content="#Lock" HorizontalAlignment="Left" Margin="580,16,0,0" Grid.Row="2" VerticalAlignment="Top" Height="31"/>
+    <Label Content="KHz" HorizontalAlignment="Left" Margin="725,0,0,0" Grid.Row="2" VerticalAlignment="Center" Height="31"/>
+    <Label Content="Cath" HorizontalAlignment="Left" Margin="472,0,0,0" Grid.Row="2" VerticalAlignment="Center" Height="31" Width="60"/>
+    <Expander x:Name="exp" Expanded="Expander_Expanded" Collapsed="Expander_Collapsed" Width="1343" Height="120" Grid.RowSpan="2" Background="#00BBBDC3" ExpandDirection="Down"
+              HorizontalAlignment="Left" VerticalAlignment="Top">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <local:Spinner x:Name="laserG1" Display="Current0 (0-1023)" Grid.Column="0" VerticalAlignment="Top" Min="0" Max="1023" Value="1023" FontWeight="Bold" FontSize="14"/>
+        <local:Spinner x:Name="Offset1" Display="-Offset0 (0-255)" Grid.Column="1" VerticalAlignment="Top" Min="0" Max="255" Value="128" FontWeight="Bold" FontSize="14" Loaded="Offset1_Loaded"/>
+        <local:Spinner x:Name="Gain1" Display="Gain0 (0-1023)" Grid.Column="2" VerticalAlignment="Top" Min="0" Max="1023" Value="512" FontWeight="Bold" FontSize="14"/>
+        <local:Spinner x:Name="laserG2" Display="Current1 (0-1023)" Min="0" Max="1023" Value="1023" Grid.Column="3" VerticalAlignment="Top" FontWeight="Bold" FontSize="14"/>
+        <local:Spinner x:Name="Offset2" Display="-Offset1 (0-255)" Grid.Column="4" VerticalAlignment="Top" Min="0" Max="255" Value="128" FontWeight="Bold" FontSize="14" />
+        <local:Spinner x:Name="Gain2" Display="Gain1 (0-1023)" Grid.Column="5" VerticalAlignment="Top" Min="0" Max="1023" Value="512" FontWeight="Bold" FontSize="14" />
+        <ComboBox x:Name="cbPgaA" Grid.Column="6" Width="120" Height="36" SelectedIndex="3" SelectionChanged="cbPgaA_SelectionChanged">
+          <System:String>0.125</System:String>
+          <System:String>0.25</System:String>
+          <System:String>0.5</System:String>
+          <System:String>1</System:String>
+          <System:String>2</System:String>
+          <System:String>4</System:String>
+          <System:String>8</System:String>
+          <System:String>16</System:String>
+        </ComboBox>
+        <ComboBox x:Name="cbPgaB" Grid.Column="7" Width="120" Height="36" SelectedIndex="3" SelectionChanged="cbPgaB_SelectionChanged">
+          <System:String>0.125</System:String>
+          <System:String>0.25</System:String>
+          <System:String>0.5</System:String>
+          <System:String>1</System:String>
+          <System:String>2</System:String>
+          <System:String>4</System:String>
+          <System:String>8</System:String>
+          <System:String>16</System:String>
+        </ComboBox>
+      </Grid>
+    </Expander>
+    <ToggleButton x:Name="btnScope"  Content="Signal" Style="{DynamicResource ToggleButtonStyle}" 
+                  VerticalAlignment="Center"  HorizontalAlignment="Left" Width="112" Height="37" Click="btnScope_Click" Margin="1509,0,0,0" RenderTransformOrigin="-3.196,0.988"/>
+    <ToggleButton x:Name="btnDetect" Content="Location" Style="{DynamicResource ToggleButtonStyle}" VerticalAlignment="Center"  HorizontalAlignment="Left" 
+                  Width="112" Height="37" Click="btnLocation_Click" Margin="1626,0,0,0" RenderTransformOrigin="-0.321,0.538"/>
+    <ComboBox x:Name="cbDataSrc" HorizontalAlignment="Left" Margin="1040,8,0,0" Grid.Row="2" VerticalAlignment="Top" Width="120" SelectionChanged="cbDataSrc_SelectionChanged"/>
+    <Label Content="Data" HorizontalAlignment="Left" Margin="1185,9,0,0" Grid.Row="2" VerticalAlignment="Top"/>
+
+  </Grid>
+</Window>
